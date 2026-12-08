@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="pulse" aria-hidden="true"></div>
+    <div>
+      <h1>TOKEN RADAR</h1>
+      <p class="tag">Every protocol that records no token yet, ranked by what its launch would be worth.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <section class="model" id="model">
+    <h2>How a rank is priced</h2>
+    <p><strong>Implied value = TVL &times; category multiple &times; growth &times; maturity &times; breadth.</strong>
+    The multiple is the median market-cap-to-TVL ratio of the token-bearing protocols in the same
+    category, read from the same snapshot — never a hardcoded name. Growth comes from the 7-day TVL
+    change, clamped to &minus;30%…+60% and worth half its size. Maturity adds up to +25% for two years
+    tracked with no token recorded: a protocol that has run that long without launching is the most
+    overdue. Breadth adds +2% per extra chain, up to +8%. Nothing here predicts whether or when a
+    token is issued; a protocol <em>records</em> no token, which is what the snapshot says, not proof
+    it has none.</p>
+    <p class="fine">Snapshot: DefiLlama protocols at or above $5,000,000 TVL, fetched <span id="asof"></span>.
+    The board holds the 40-protocol watchlist (TVL &ge; $50,000,000, no token recorded, no wrapped,
+    staked or bridged product) plus every genuine pre-token protocol below the floor. Protocols whose
+    token already trades are set aside, never ranked.</p>
+  </section>
+
+  <section class="controls">
+    <label class="search">Search
+      <input id="q" type="search" placeholder="protocol name or slug…" autocomplete="off">
+    </label>
+    <label>Category
+      <select id="cat"><option value="">All categories</option></select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="rank">Rank (implied value)</option>
+        <option value="tvl">TVL, high to low</option>
+        <option value="change">7-day change, high to low</option>
+        <option value="age">Tracked longest first</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </label>
+    <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section class="detail" id="detail" hidden></section>
+
+  <section class="board">
+    <table id="board">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th>Chains</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+          <th class="num">Tracked</th>
+          <th class="num">Implied value</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches this filter. Clear the search or pick another category.</p>
+  </section>
+
+  <section class="note">
+    <h2>How to read this board</h2>
+    <p>Rank 1 is the most valuable launch on the snapshot's own figures, not the biggest protocol:
+    a smaller protocol growing fast in a richly priced category can outrank a larger one that is
+    shrinking. Click any row for its detail view: the full value breakdown, the chains it runs on,
+    and the five steps to farm it, each with what it costs and how long it takes. Farm plans assume
+    a wallet you already control; never deposit more than you can afford to lose, and never pay
+    anyone for a "guaranteed" allocation — no token is promised, and a protocol on this board may
+    never issue one.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Token Radar · built from the sealed DefiLlama snapshot of <span id="asof2"></span> · implied values are this entry's own claim, never make.fun's · a protocol records no token; that is not proof it has none.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
